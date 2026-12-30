@@ -3,6 +3,9 @@
 Core supplies typed Python ports and immutable measurements. It runs on Python
 3.12 or later using only the standard library. Install with `python -m pip install .`.
 
+See the [release guide](RELEASE.md) for compatible package revisions,
+installation options, verification results and rollback.
+
 ## Contracts
 
 - `robocell_core.contracts.Policy` accepts a delivered `Observation` and returns
@@ -13,6 +16,11 @@ Core supplies typed Python ports and immutable measurements. It runs on Python
   Commands request forward m/s and yaw rad/s. A grid starts at its lower left.
   Cells use row-major order with columns along +x and rows along +y. Occupancy
   codes are -1 for unknown, 0 for free and 100 for occupied.
+- `robocell_core.limits.Limits(linear, angular, acceleration)` holds finite,
+  positive maxima for forward speed (m/s), yaw rate (rad/s) and yaw acceleration
+  (rad/s²). The application selects a profile for the policy and the task.
+  Calling it validates the bounds and returns a detached snapshot with those
+  three keys. Invalid bounds raise `ValueError`.
 - Times in observations, sensor stamps and forecasts are seconds. Use capture
   time for measurement history and delivery time to decide availability. An
   empty frame sequence means no delivery. An empty detection sequence inside
@@ -53,5 +61,6 @@ for the original Apache License 2.0.
 The controller records in `model/` and the policy in `contracts.py` come from
 [Lite](https://github.com/robocell-org/robocell-lite/tree/d1c11520487fbbf4fc8eba9762d60e4bed7da8e1/src/robocell_lite).
 Imports now refer to Core and the export list includes only controller contracts.
-That revision provides no license file. Confirm redistribution rights for
-the Lite sources before publication.
+The project owner confirmed authorship of the Lite sources. The referenced
+Lite revision has no separate license file. The extraction retains the source
+credits and existing terms. It assigns no new license to the Lite material.
