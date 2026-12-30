@@ -13,6 +13,11 @@ Core supplies typed Python ports and immutable measurements. It runs on Python
   Commands request forward m/s and yaw rad/s. A grid starts at its lower left.
   Cells use row-major order with columns along +x and rows along +y. Occupancy
   codes are -1 for unknown, 0 for free and 100 for occupied.
+- `robocell_core.limits.Limits(linear, angular, acceleration)` holds finite,
+  positive maxima for forward speed (m/s), yaw rate (rad/s) and yaw acceleration
+  (rad/s²). The application selects a profile for the policy and the task.
+  Calling it validates the bounds and returns a detached snapshot with those
+  three keys. Invalid bounds raise `ValueError`.
 - Times in observations, sensor stamps and forecasts are seconds. Use capture
   time for measurement history and delivery time to decide availability. An
   empty frame sequence means no delivery. An empty detection sequence inside

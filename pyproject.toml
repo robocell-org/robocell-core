@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "robocell-core"
-version = "0.1.0"
+version = "0.1.1"
 description = "Shared observations, planning ports and experiment contracts for RoboCell"
 readme = "README.md"
 requires-python = ">=3.12"
