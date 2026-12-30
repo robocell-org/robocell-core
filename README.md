@@ -3,6 +3,9 @@
 Core supplies typed Python ports and immutable measurements. It runs on Python
 3.12 or later using only the standard library. Install with `python -m pip install .`.
 
+See the [release guide](RELEASE.md) for compatible package revisions,
+installation options, verification results and rollback.
+
 ## Contracts
 
 - `robocell_core.contracts.Policy` accepts a delivered `Observation` and returns
@@ -58,5 +61,6 @@ for the original Apache License 2.0.
 The controller records in `model/` and the policy in `contracts.py` come from
 [Lite](https://github.com/robocell-org/robocell-lite/tree/d1c11520487fbbf4fc8eba9762d60e4bed7da8e1/src/robocell_lite).
 Imports now refer to Core and the export list includes only controller contracts.
-That revision provides no license file. Confirm redistribution rights for
-the Lite sources before publication.
+The project owner confirmed authorship of the Lite sources. The referenced
+Lite revision has no separate license file. The extraction retains the source
+credits and existing terms. It assigns no new license to the Lite material.
