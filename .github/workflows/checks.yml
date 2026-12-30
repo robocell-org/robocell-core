@@ -1,0 +1,39 @@
+name: Core contracts
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install build==1.6.1
+      - run: python -m build
+      - name: Import every module without runtime dependencies
+        run: |
+          python -m venv "$RUNNER_TEMP/core"
+          "$RUNNER_TEMP/core/bin/python" -m pip install --no-deps dist/*.whl
+          "$RUNNER_TEMP/core/bin/python" -I -c '
+          from importlib import import_module
+          from pkgutil import walk_packages
+          import robocell_core
+          for module in walk_packages(robocell_core.__path__, "robocell_core."):
+              import_module(module.name)'
+      - run: |
+          wheel=(dist/*.whl)
+          python -m pip install "${wheel[0]}[dev]"
+      - run: python -m pytest
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy --strict src tests
+      - run: python -m pytest --eo -o required_plugins=pytest-eo==0.7.0 -o python_files= -q --tb=short

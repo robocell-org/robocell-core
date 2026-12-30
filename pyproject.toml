@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robocell-core"
+version = "0.1.0"
+description = "Shared observations, planning ports and experiment contracts for RoboCell"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+dev = ["build==1.6.1", "PyHamcrest==2.1.0", "pytest==9.2.0", "pytest-eo==0.7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.eo]
+paths = ["src/robocell_core"]
+
+[tool.ruff]
+line-length = 80
